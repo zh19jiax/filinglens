@@ -25,8 +25,10 @@ uvicorn[standard]>=0.29
 pydantic>=2.6
 
 # --- LLM provider client ---
-# Picked once we choose a provider in Milestone 2.
-# Likely candidates: openai, anthropic, or huggingface_hub for a hosted small model.
+# Default is Ollama serving an open Llama 3.2 model locally. The pipeline
+# depends on the abstract Llm protocol in filinglens/llm.py, not on Ollama
+# specifically — to swap, add a new class and a branch in `make_llm`.
+ollama>=0.4
 
 # --- UI (optional, Milestone 5) ---
 streamlit>=1.32

@@ -41,7 +41,12 @@ def _build_parser() -> argparse.ArgumentParser:
     p_ask = sub.add_parser(
         "ask",
         help="Ask a question against ingested filings.",
-        description="Implemented in Milestone 2.",
+        description=(
+            "Retrieve chunks from the vector store (filtered by ticker + "
+            "fiscal year), assemble a grounded prompt, and return a cited "
+            "answer. Refuses with 'I couldn't find this in the filing' if "
+            "top similarity falls below the floor in .env."
+        ),
     )
     p_ask.add_argument("--ticker", required=True)
     p_ask.add_argument("--year", required=True, type=int)
@@ -83,10 +88,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "ask":
-        print(
-            f"[stub] Would answer about {args.ticker} FY{args.year}: "
-            f"{args.question!r}. Implemented in Milestone 2."
-        )
+        from filinglens.ask import answer_question
+
+        result = answer_question(args.ticker, args.year, args.question)
+        print(json.dumps(result, indent=2))
         return 0
 
     if args.command == "serve":
