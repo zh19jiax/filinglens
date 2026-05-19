@@ -4,7 +4,7 @@
 
 Ask a plain-English question about a public company's annual report and get a grounded, cited answer in seconds — instead of spending 30–45 minutes hunting through a 200-page PDF.
 
-> **Status:** Milestone 2 complete — end-to-end RAG works. `python -m filinglens ask --ticker AAPL --year 2023 "..."` returns a cited answer in seconds. Refusal guardrail engages on out-of-filing questions (top-similarity floor). Verified across AAPL/MSFT/NVDA. API service, evaluation, and UI are next (see [Roadmap](#roadmap)).
+> **Status:** Milestone 3 complete — FastAPI service is up. `python -m filinglens serve` exposes `/ask` (real-time), `/ask-batch` (batched, amortizes embedding overhead), and `/health`. Evaluation is next (see [Roadmap](#roadmap)).
 
 ---
 
@@ -143,7 +143,7 @@ Build proceeds in milestones, each with a runnable deliverable.
 - [x] **M0 — Scaffold.** Repo, requirements, docker-compose, CLI skeleton.
 - [x] **M1 — Ingestion.** EDGAR client + 10-K section splitter (Items 1, 1A, 7, 8) with back-matter financials fallback for filers (NVDA) that defer Item 8 to a separate exhibits section. LangChain recursive chunker, sentence-transformers embeddings, Chroma persistence with `{ticker, fiscal_year, section, source_url}` metadata. **Verified:** 1,409 chunks across AAPL/MSFT/NVDA FY2023, every (ticker × section) cell populated.
 - [x] **M2 — Retrieval + generation.** Chroma retrieval filtered by `ticker`+`fiscal_year` so cross-company contamination is impossible. Grounded prompt with strict "answer-only-from-context, cite sections, refuse if absent" instruction. Similarity-floor refusal (default 0.25 cosine). LLM served by local Ollama + Llama 3.2 3B; provider abstraction in `filinglens/llm.py` makes swapping to Anthropic/OpenAI/watsonx a one-class change.
-- [ ] **M3 — API.** FastAPI `/ask`, `/ask-batch`, `/health`. Document latency vs throughput tradeoff.
+- [x] **M3 — API.** FastAPI service with `/ask` (real-time, one question), `/ask-batch` (list of questions; embeddings batched, retrieval per-query, generation sequential — Ollama serves one inference at a time), and `/health` (reports model + chunk count). Engine class loads embedder, store, and LLM once at startup. On 8 GB M3 with Llama 3.2 3B: single `/ask` ~45s, dominated by generation; batch saves the embedding + retrieval portion (~0.5s/query) but not generation. The win for batch is bigger on hosted LLMs where token billing makes batched embedding cheap.
 - [ ] **M4 — Evaluation.** 15–20 hand-labeled Q&A, hit-rate / correctness / refusal accuracy, chunk-size ablation.
 - [ ] **M5 — Streamlit UI (optional).** Chat box + company/year filters + expandable citations.
 - [ ] **M6 — Docs.** Polished README with real eval numbers, `USAGE.md` for non-technical users, limitations + next steps.

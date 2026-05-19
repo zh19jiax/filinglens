@@ -95,9 +95,13 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "serve":
-        print(
-            f"[stub] Would serve FastAPI on {args.host}:{args.port}. "
-            f"Implemented in Milestone 3."
+        import uvicorn
+
+        uvicorn.run(
+            "filinglens.api:app",
+            host=args.host,
+            port=args.port,
+            log_level="info",
         )
         return 0
 
