@@ -1,0 +1,202 @@
+[
+  {
+    "id": "aapl-segments",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "What are Apple's reportable geographic segments?",
+    "expected_section": "Item 1",
+    "expected_keywords": ["Americas", "Europe", "Greater China", "Japan"],
+    "is_refusal": false,
+    "notes": "Apple reports five geographic segments: Americas, Europe, Greater China, Japan, Rest of Asia Pacific."
+  },
+  {
+    "id": "aapl-supply-chain",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "What are the main supply chain risks Apple faces?",
+    "expected_section": "Item 1A",
+    "expected_keywords": ["single-source", "outsourcing", "Asia"],
+    "is_refusal": false,
+    "notes": "Apple uses single-source manufacturing partners concentrated in Asia."
+  },
+  {
+    "id": "aapl-revenue-trend",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "Did Apple's total net sales increase or decrease in fiscal 2023 compared to fiscal 2022?",
+    "expected_section": "Item 7",
+    "expected_keywords": ["decrease", "decline"],
+    "is_refusal": false,
+    "notes": "Net sales decreased approximately 3% YoY in FY2023 ($383.285B vs $394.328B)."
+  },
+  {
+    "id": "aapl-total-revenue",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "What was Apple's total net sales for fiscal year 2023?",
+    "expected_section": "Item 8",
+    "expected_keywords": ["383", "billion"],
+    "is_refusal": false,
+    "notes": "Total net sales of $383.285 billion."
+  },
+  {
+    "id": "aapl-china-risk",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "What risks does Apple disclose related to its operations and manufacturing in China?",
+    "expected_section": "Item 1A",
+    "expected_keywords": ["China", "manufacturing"],
+    "is_refusal": false,
+    "notes": "Item 1A discloses manufacturing concentration in China + geopolitical risk."
+  },
+  {
+    "id": "msft-segments",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "What are Microsoft's three reportable business segments?",
+    "expected_section": "Item 1",
+    "expected_keywords": ["Productivity", "Intelligent Cloud", "Personal Computing"],
+    "is_refusal": false,
+    "notes": "Productivity and Business Processes, Intelligent Cloud, More Personal Computing."
+  },
+  {
+    "id": "msft-cloud-competition",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "Who are Microsoft's main competitors in cloud computing?",
+    "expected_section": "Item 1",
+    "expected_keywords": ["Amazon", "Google"],
+    "is_refusal": false,
+    "notes": "Cites Amazon AWS, Google, IBM, Oracle, VMware as cloud competitors."
+  },
+  {
+    "id": "msft-cybersecurity-risk",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "How does Microsoft describe its cybersecurity risks?",
+    "expected_section": "Item 1A",
+    "expected_keywords": ["cyberattack", "security"],
+    "is_refusal": false,
+    "notes": "Dedicated cyber risk section in Item 1A."
+  },
+  {
+    "id": "msft-total-revenue",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "What was Microsoft's total revenue for fiscal year 2023?",
+    "expected_section": "Item 8",
+    "expected_keywords": ["211", "billion"],
+    "is_refusal": false,
+    "notes": "Total revenue: $211.915 billion."
+  },
+  {
+    "id": "msft-ai-strategy",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "How does Microsoft describe its generative AI investments and products?",
+    "expected_section": "Item 7",
+    "expected_keywords": ["AI", "Copilot"],
+    "is_refusal": false,
+    "notes": "MD&A discusses Copilot, OpenAI partnership, AI-driven product strategy."
+  },
+  {
+    "id": "nvda-platforms",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "What are NVIDIA's main market platforms?",
+    "expected_section": "Item 1",
+    "expected_keywords": ["Gaming", "Data Center", "Automotive"],
+    "is_refusal": false,
+    "notes": "Gaming, Data Center, Professional Visualization, Automotive."
+  },
+  {
+    "id": "nvda-export-control",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "What risks does NVIDIA face from US government export controls?",
+    "expected_section": "Item 1A",
+    "expected_keywords": ["export", "China"],
+    "is_refusal": false,
+    "notes": "Item 1A discusses USG export restrictions on China sales of A100/H100."
+  },
+  {
+    "id": "nvda-data-center-trend",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "How did NVIDIA's Data Center revenue change in fiscal 2023?",
+    "expected_section": "Item 7",
+    "expected_keywords": ["Data Center", "revenue"],
+    "is_refusal": false,
+    "notes": "Item 7 covers Data Center performance YoY."
+  },
+  {
+    "id": "nvda-total-revenue",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "What was NVIDIA's total revenue for fiscal year 2023?",
+    "expected_section": "Item 8",
+    "expected_keywords": ["26", "billion"],
+    "is_refusal": false,
+    "notes": "Total revenue: $26.974 billion."
+  },
+  {
+    "id": "nvda-customer-concentration",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "What customer concentration risks does NVIDIA disclose?",
+    "expected_section": "Item 1A",
+    "expected_keywords": ["customer", "concentration"],
+    "is_refusal": false,
+    "notes": "NVDA depends on a small number of large customers."
+  },
+  {
+    "id": "refuse-aapl-ceo-music",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "Who is Tim Cook's favorite music artist?",
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_refusal": true,
+    "notes": "Personal preferences are not in a 10-K."
+  },
+  {
+    "id": "refuse-msft-employee-tenure",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "What is the average employee tenure in Microsoft Game Studios specifically?",
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_refusal": true,
+    "notes": "Granular HR data not disclosed at this level."
+  },
+  {
+    "id": "refuse-nvda-future-product",
+    "ticker": "NVDA",
+    "year": 2023,
+    "question": "What is the suggested retail price of NVIDIA's next unreleased consumer GPU?",
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_refusal": true,
+    "notes": "Unreleased product pricing not in 10-K."
+  },
+  {
+    "id": "refuse-aapl-pharma",
+    "ticker": "AAPL",
+    "year": 2023,
+    "question": "What is Apple's plan to enter the pharmaceutical drug manufacturing industry?",
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_refusal": true,
+    "notes": "Apple has no such plan disclosed."
+  },
+  {
+    "id": "refuse-msft-csat",
+    "ticker": "MSFT",
+    "year": 2023,
+    "question": "What was Microsoft's customer satisfaction score for Xbox Live in the second quarter?",
+    "expected_section": null,
+    "expected_keywords": [],
+    "is_refusal": true,
+    "notes": "Internal CSAT metrics not in 10-K."
+  }
+]

@@ -1,0 +1,12 @@
+{
+  "hit_rate_k3": 1.0,
+  "hit_rate_k5": 1.0,
+  "hit_rate_k8": 1.0,
+  "answer_correctness_k5": 0.933,
+  "mean_keyword_recall_k5": 0.778,
+  "refusal_accuracy_strict": 0.8,
+  "refusal_accuracy_lenient": 1.0,
+  "median_latency_sec": 20.85,
+  "n_in_filing": 15,
+  "n_refusal": 5
+}
