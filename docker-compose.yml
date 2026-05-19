@@ -1,0 +1,39 @@
+# FilingLens local services.
+#
+# Today: Weaviate only. The FilingLens app itself runs on the host during
+# development (faster iteration than rebuilding an image on every change).
+# A containerized `app` service is sketched below; we'll uncomment and wire
+# it up in Milestone 3 once the FastAPI service is real.
+
+services:
+  weaviate:
+    image: cr.weaviate.io/semitechnologies/weaviate:1.24.10
+    container_name: filinglens-weaviate
+    restart: unless-stopped
+    ports:
+      - "8080:8080"   # REST
+      - "50051:50051" # gRPC
+    environment:
+      QUERY_DEFAULTS_LIMIT: "25"
+      AUTHENTICATION_ANONYMOUS_ACCESS_ENABLED: "true"
+      PERSISTENCE_DATA_PATH: "/var/lib/weaviate"
+      DEFAULT_VECTORIZER_MODULE: "none"    # we send our own vectors from HF
+      ENABLE_MODULES: ""
+      CLUSTER_HOSTNAME: "node1"
+    volumes:
+      - weaviate-data:/var/lib/weaviate
+
+  # app:                                # enabled in Milestone 3
+  #   build: .
+  #   container_name: filinglens-app
+  #   depends_on:
+  #     - weaviate
+  #   environment:
+  #     VECTOR_STORE: weaviate
+  #     WEAVIATE_URL: http://weaviate:8080
+  #   ports:
+  #     - "8000:8000"
+  #   command: ["uvicorn", "filinglens.api:app", "--host", "0.0.0.0", "--port", "8000"]
+
+volumes:
+  weaviate-data:

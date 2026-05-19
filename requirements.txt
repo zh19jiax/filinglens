@@ -1,0 +1,44 @@
+# FilingLens runtime dependencies.
+# Lower bounds are conservative; we'll tighten after the first integration run.
+
+# --- Orchestration ---
+langchain>=0.2,<0.4
+langchain-community>=0.2,<0.4
+langchain-text-splitters>=0.2,<0.4
+
+# --- Embeddings (Hugging Face) ---
+sentence-transformers>=2.7
+# sentence-transformers pulls torch transitively; CPU-only is fine for MiniLM.
+
+# --- Vector stores ---
+chromadb>=0.5            # local dev default
+weaviate-client>=4.6     # production path via Docker
+
+# --- SEC EDGAR ingestion ---
+requests>=2.31
+beautifulsoup4>=4.12
+lxml>=5.1
+
+# --- API ---
+fastapi>=0.110
+uvicorn[standard]>=0.29
+pydantic>=2.6
+
+# --- LLM provider client ---
+# Picked once we choose a provider in Milestone 2.
+# Likely candidates: openai, anthropic, or huggingface_hub for a hosted small model.
+
+# --- UI (optional, Milestone 5) ---
+streamlit>=1.32
+
+# --- Evaluation (Milestone 4) ---
+jupyter>=1.0
+ipykernel>=6.29
+pandas>=2.2
+
+# --- Utilities ---
+python-dotenv>=1.0
+tqdm>=4.66
+
+# --- Dev / test ---
+pytest>=8.0

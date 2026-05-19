@@ -1,0 +1,49 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "filinglens"
+version = "0.0.1"
+description = "Retrieval-augmented Q&A over SEC 10-K filings with cited sources."
+readme = "README.md"
+requires-python = ">=3.11"
+license = { text = "MIT" }
+authors = [{ name = "Kevin Zhao" }]
+keywords = ["rag", "sec", "edgar", "10-k", "langchain", "llm"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+]
+# Runtime deps mirror requirements.txt; kept here so `pip install -e .` works.
+dependencies = [
+    "langchain>=0.2,<0.4",
+    "langchain-community>=0.2,<0.4",
+    "langchain-text-splitters>=0.2,<0.4",
+    "sentence-transformers>=2.7",
+    "chromadb>=0.5",
+    "weaviate-client>=4.6",
+    "requests>=2.31",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.1",
+    "fastapi>=0.110",
+    "uvicorn[standard]>=0.29",
+    "pydantic>=2.6",
+    "python-dotenv>=1.0",
+    "tqdm>=4.66",
+]
+
+[project.optional-dependencies]
+ui = ["streamlit>=1.32"]
+eval = ["jupyter>=1.0", "ipykernel>=6.29", "pandas>=2.2"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+filinglens = "filinglens.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["filinglens*"]
+exclude = ["tests*", "notebooks*", "data*"]
