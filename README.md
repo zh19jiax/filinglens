@@ -4,7 +4,7 @@
 
 Ask a plain-English question about a public company's annual report and get a grounded, cited answer in seconds — instead of spending 30–45 minutes hunting through a 200-page PDF.
 
-> **Status:** Milestone 4 complete — system evaluated on a 20-case hand-labeled Q&A set. **Retrieval hit-rate: 100% @ k=3/5/8. Answer correctness: 93.3% (14/15). Refusal accuracy: 100% (5/5).** Optional UI and final docs polish remain (see [Roadmap](#roadmap)).
+> **Status:** Milestones 0–5 complete — working RAG with cited answers, FastAPI endpoints, evaluated on 20 Q&A (100% retrieval hit-rate, 93.3% answer correctness, 100% refusal), and a Streamlit chat UI for interactive demos. Final docs polish (M6) optional.
 
 ---
 
@@ -81,7 +81,7 @@ Commercial analogues (AlphaSense, Hebbia, Bloomberg's document tools, BamSEC) va
 | Vector store | **Chroma** (local dev) — **Weaviate** via Docker (production path) | Chroma for zero-install dev; Weaviate when scale matters |
 | LLM | Instruction model (provider TBD); local fallback `google/flan-t5-large` | RAG works with any instruction-tuned model |
 | Serving | **FastAPI** + `uvicorn` | `/ask` (real-time) and `/ask-batch` (batched) endpoints |
-| UI (optional) | **Streamlit** | Chat interface for demos |
+| UI | **Streamlit** | Chat interface in `filinglens/ui.py` — sidebar picker, expandable citations, refusal warnings |
 | Evaluation | Jupyter notebook + hand-labeled Q&A | Real numbers, not vibes |
 | Containerization | `docker-compose` (app + Weaviate) | One-command standup |
 
@@ -128,7 +128,17 @@ python -m filinglens serve --port 8000
 #   -d '{"ticker":"AAPL","year":2023,"question":"What are the main supply chain risks?"}'
 ```
 
-### 4. Run Weaviate locally (optional, for the production path)
+### 4. Optional: Streamlit chat UI
+
+```bash
+pip install -e ".[ui]"            # if you haven't already
+streamlit run filinglens/ui.py
+# open http://localhost:8501
+```
+
+Chat box on the right; sidebar has a company/year picker, sample questions, a system-info panel (model, embedder, chunk count), and a clear-chat button. Citations are expandable cards with direct EDGAR links.
+
+### 5. Run Weaviate locally (optional, for the production path)
 
 ```bash
 docker compose up -d weaviate
@@ -145,7 +155,7 @@ Build proceeds in milestones, each with a runnable deliverable.
 - [x] **M2 — Retrieval + generation.** Chroma retrieval filtered by `ticker`+`fiscal_year` so cross-company contamination is impossible. Grounded prompt with strict "answer-only-from-context, cite sections, refuse if absent" instruction. Similarity-floor refusal (default 0.25 cosine). LLM served by local Ollama + Llama 3.2 3B; provider abstraction in `filinglens/llm.py` makes swapping to Anthropic/OpenAI/watsonx a one-class change.
 - [x] **M3 — API.** FastAPI service with `/ask` (real-time, one question), `/ask-batch` (list of questions; embeddings batched, retrieval per-query, generation sequential — Ollama serves one inference at a time), and `/health` (reports model + chunk count). Engine class loads embedder, store, and LLM once at startup. On 8 GB M3 with Llama 3.2 3B: single `/ask` ~45s, dominated by generation; batch saves the embedding + retrieval portion (~0.5s/query) but not generation. The win for batch is bigger on hosted LLMs where token billing makes batched embedding cheap.
 - [x] **M4 — Evaluation.** 20 hand-labeled Q&A in `data/eval/questions.json` (15 in-filing × 3 companies × 4 sections + 1 cross-cutting; 5 refusal). Metrics in `notebooks/eval.ipynb`. Headline numbers below — and notably, both failure cases are interpretable, not random noise.
-- [ ] **M5 — Streamlit UI (optional).** Chat box + company/year filters + expandable citations.
+- [x] **M5 — Streamlit UI.** `streamlit run filinglens/ui.py` — chat interface with company/year picker, sample questions, expandable citation cards, and a warning panel for refused questions. The engine is loaded once via `@st.cache_resource` so chat turns reuse the same in-memory pipeline.
 - [ ] **M6 — Docs.** Polished README with real eval numbers, `USAGE.md` for non-technical users, limitations + next steps.
 
 ---
@@ -213,9 +223,11 @@ filinglens/
 │   ├── __init__.py
 │   ├── __main__.py          ← `python -m filinglens` entry point
 │   └── cli.py               ← argparse dispatcher (ingest / ask / serve)
-├── notebooks/               ← eval.ipynb lands here in M4
+├── filinglens/ui.py         ← Streamlit chat UI (`streamlit run filinglens/ui.py`)
+├── notebooks/eval.ipynb     ← evaluation notebook with embedded results
 ├── data/
-│   ├── raw/                 ← downloaded 10-K HTML
+│   ├── eval/                ← Q&A set + results + summary metrics
+│   ├── raw/                 ← downloaded 10-K HTML (gitignored)
 │   └── chroma/              ← local vector store (gitignored)
 └── tests/
 ```

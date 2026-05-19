@@ -32,7 +32,16 @@ For each of those, FilingLens has read four sections that cover most analyst que
 
 ## How to ask a question
 
-From the project directory:
+**Option A — chat UI (recommended for non-technical use).** From the project directory:
+
+```bash
+.venv/bin/streamlit run filinglens/ui.py
+# then open http://localhost:8501 in your browser
+```
+
+Pick the company and year in the left sidebar, type your question in the chat box, and the answer appears with its citations as an expandable card. Click "Open on SEC EDGAR" inside any citation to jump to the actual filing.
+
+**Option B — command line.** For one-off queries or when you want the raw JSON:
 
 ```bash
 .venv/bin/python -m filinglens ask --ticker AAPL --year 2023 "What are Apple's main supply chain risks?"
