@@ -4,7 +4,7 @@
 
 Ask a plain-English question about a public company's annual report and get a grounded, cited answer in seconds — instead of spending 30–45 minutes hunting through a 200-page PDF.
 
-> **Status:** Milestone 0 (scaffold) — repo, dependency manifest, Docker setup, and CLI skeleton. Ingestion, retrieval, API, and evaluation are stubs to be filled in subsequent milestones (see [Roadmap](#roadmap)).
+> **Status:** Milestone 1 complete — repo scaffold + EDGAR ingestion pipeline. 1,409 chunks ingested across AAPL/MSFT/NVDA FY2023 10-Ks (Items 1, 1A, 7, 8). Retrieval, API, and evaluation are next (see [Roadmap](#roadmap)).
 
 ---
 
@@ -141,7 +141,7 @@ docker compose up -d weaviate
 Build proceeds in milestones, each with a runnable deliverable.
 
 - [x] **M0 — Scaffold.** Repo, requirements, docker-compose, CLI skeleton.
-- [ ] **M1 — Ingestion.** Fetch 10-Ks from EDGAR → section-split → chunk → embed → Chroma with metadata.
+- [x] **M1 — Ingestion.** EDGAR client + 10-K section splitter (Items 1, 1A, 7, 8) with back-matter financials fallback for filers (NVDA) that defer Item 8 to a separate exhibits section. LangChain recursive chunker, sentence-transformers embeddings, Chroma persistence with `{ticker, fiscal_year, section, source_url}` metadata. **Verified:** 1,409 chunks across AAPL/MSFT/NVDA FY2023, every (ticker × section) cell populated.
 - [ ] **M2 — Retrieval + generation.** Metadata-filtered retrieval, grounded prompt with refusal + citations.
 - [ ] **M3 — API.** FastAPI `/ask`, `/ask-batch`, `/health`. Document latency vs throughput tradeoff.
 - [ ] **M4 — Evaluation.** 15–20 hand-labeled Q&A, hit-rate / correctness / refusal accuracy, chunk-size ablation.

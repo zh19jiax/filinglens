@@ -1,13 +1,10 @@
-"""Command-line dispatcher for FilingLens.
-
-Subcommands are stubs in Milestone 0 — they print what they will do and the
-milestone in which they get wired up. Keeping the surface stable now means the
-help output and shell muscle memory don't change between milestones.
-"""
+"""Command-line dispatcher for FilingLens."""
 
 from __future__ import annotations
 
 import argparse
+import json
+import logging
 import sys
 
 
@@ -22,17 +19,18 @@ def _build_parser() -> argparse.ArgumentParser:
     parser.add_argument(
         "--version", action="store_true", help="Print version and exit."
     )
+    parser.add_argument(
+        "-v", "--verbose", action="store_true", help="Enable INFO-level logging."
+    )
 
     sub = parser.add_subparsers(dest="command")
 
-    # ingest -----------------------------------------------------------------
     p_ingest = sub.add_parser(
         "ingest",
         help="Download a 10-K from SEC EDGAR, chunk, embed, and store.",
         description=(
             "Fetch a single 10-K from EDGAR, split into 10-K Items, "
-            "embed with sentence-transformers, and write to the vector store. "
-            "Implemented in Milestone 1."
+            "embed with sentence-transformers, and write to the vector store."
         ),
     )
     p_ingest.add_argument("--ticker", required=True, help="Company ticker, e.g. AAPL.")
@@ -40,24 +38,19 @@ def _build_parser() -> argparse.ArgumentParser:
         "--year", required=True, type=int, help="Fiscal year of the 10-K."
     )
 
-    # ask --------------------------------------------------------------------
     p_ask = sub.add_parser(
         "ask",
         help="Ask a question against ingested filings.",
-        description=(
-            "Run one question through the retrieval + grounded-generation "
-            "pipeline. Returns answer + cited sources. Implemented in M2."
-        ),
+        description="Implemented in Milestone 2.",
     )
     p_ask.add_argument("--ticker", required=True)
     p_ask.add_argument("--year", required=True, type=int)
     p_ask.add_argument("question", help="Plain-English question.")
 
-    # serve ------------------------------------------------------------------
     p_serve = sub.add_parser(
         "serve",
         help="Run the FastAPI service (real-time + batch endpoints).",
-        description="Start the FastAPI service. Implemented in Milestone 3.",
+        description="Implemented in Milestone 3.",
     )
     p_serve.add_argument("--host", default="127.0.0.1")
     p_serve.add_argument("--port", default=8000, type=int)
@@ -69,6 +62,13 @@ def main(argv: list[str] | None = None) -> int:
     parser = _build_parser()
     args = parser.parse_args(argv)
 
+    if args.verbose:
+        logging.basicConfig(
+            level=logging.INFO,
+            format="%(asctime)s %(levelname)-5s %(name)s — %(message)s",
+            datefmt="%H:%M:%S",
+        )
+
     if args.version:
         from filinglens import __version__
 
@@ -76,10 +76,10 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     if args.command == "ingest":
-        print(
-            f"[stub] Would ingest {args.ticker} FY{args.year} 10-K "
-            f"from EDGAR. Implemented in Milestone 1."
-        )
+        from filinglens.ingest import ingest_filing
+
+        result = ingest_filing(args.ticker, args.year)
+        print(json.dumps(result, indent=2))
         return 0
 
     if args.command == "ask":
